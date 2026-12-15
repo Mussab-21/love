@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content="I love you ♥" />
+  <meta property="og:description" content="Generative ASCII art heart animation with 30 languages and music." />
+  <title>I love you ♥ — heart.py</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="stage">
+    <div class="canvas-shell">
+      <canvas id="heartCanvas" aria-label="Generative ASCII Heart Animation"></canvas>
+
+      <!-- Tap-to-Start overlay (ensures music plays smoothly on mobile & desktop browsers) -->
+      <div id="startOverlay" class="start-overlay" role="button" tabindex="0" aria-label="Tap to start animation with music">
+        <div class="start-card">
+          <div class="pulse-heart" aria-hidden="true">♥</div>
+          <h1>I love you</h1>
+          <p>Tap anywhere to play with music</p>
+          <span class="start-btn">Play ♥</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal floating controls -->
+    <nav class="controls" aria-label="Animation controls">
+      <button id="btnPlay" class="ctrl-btn" title="Pause / Resume (Space)">⏸ Pause</button>
+      <button id="btnMute" class="ctrl-btn" title="Mute / Unmute Music (M)">🔊 Music</button>
+      <button id="btnRestart" class="ctrl-btn" title="Restart (R)">↺ Restart</button>
+      <button id="btnCode" class="ctrl-btn active" title="Toggle Code View (C)">&lt;/&gt; Code</button>
+    </nav>
+  </main>
+
+  <audio id="bgMusic" src="song.mp3" loop preload="auto" playsinline></audio>
+  <script src="app.js"></script>
+</body>
+</html>
